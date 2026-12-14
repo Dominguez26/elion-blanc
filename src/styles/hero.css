@@ -96,3 +96,7 @@ section[id]{scroll-margin-top:96px}
   #inicio .hp-copy .cta-fila{gap:8px !important}
   #hero-title{--tit-hero:clamp(36px,6.2vh,40px)}
 }
+/* Teléfonos: velo oscuro detrás del texto del hero para que la animación no lo cruce */
+@media (max-width: 767px){
+  #inicio .hp-copy{background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.82) 62%,rgba(0,0,0,0) 100%)}
+}

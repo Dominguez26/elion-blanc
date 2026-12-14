@@ -3,7 +3,8 @@ import { observarVisibilidad, prefiereReducir } from './utils.js';
 const DATOS = [
   { estado: 'Nos cuentas qué necesita tu negocio.' },
   { estado: 'Ordenamos todo en una propuesta clara.' },
-  { estado: 'Tu web lista para recibir pedidos.' }
+  { estado: 'Tu web lista para recibir pedidos.' },
+  { estado: 'La cuidamos cada mes para que siga vendiendo.' }
 ];
 
 class Proceso {
@@ -64,7 +65,7 @@ class Proceso {
   pintarEstado() {
     const { paso, manual } = this;
     this.estado.textContent = DATOS[paso].estado;
-    this.contador.textContent = '0' + (paso + 1) + ' / 03';
+    this.contador.textContent = '0' + (paso + 1) + ' / 04';
     this.botones.forEach((b, i) => {
       const on = i === paso;
       const corriendo = on && !manual;
@@ -117,7 +118,7 @@ class Proceso {
     if (this.autoDesde == null) this.autoDesde = t;
     if (this.visto !== paso) { this.visto = paso; this.cambio = t; this.autoDesde = t; this.parts.forEach((p) => { const a = Math.random() * Math.PI * 2, f = paso === 0 ? 4 : 2; p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f; }); }
     if (!this.manual && !this.reduce && t - this.autoDesde > 6) {
-      this.paso = (paso + 1) % 3;
+      this.paso = (paso + 1) % 4;
       this.pintarEstado();
     }
     const ctx = cv.getContext('2d');
@@ -141,7 +142,7 @@ class Proceso {
       } else {
         const x1 = p.ux * ca - p.uz * sa, z1 = p.ux * sa + p.uz * ca;
         const x2 = x1 * ci - p.uy * si, y2 = x1 * si + p.uy * ci;
-        const s = 1 + z1 * 0.12;
+        const s = (1 + z1 * 0.12) * (paso === 3 ? 1 + 0.08 * Math.pow(Math.max(0, Math.sin(now * 0.0045)), 6) : 1);
         tx = cx + x2 * R * s; ty = cy + y2 * R * s; prof = (z1 + 1) / 2; brillo = 0.25 + 0.95 * prof;
       }
       if (this.reduce) { p.x = tx; p.y = ty; }

@@ -26,7 +26,7 @@ export function initContacto() {
 
   function datos() {
     const v = (k) => campos[k].value.trim();
-    const intereses = [s.web ? 'Ecosistema web' : '', s.ia ? 'Posicionamiento en IA' : ''].filter(Boolean);
+    const intereses = [s.web ? 'Mi web y mi carta' : '', s.ia ? 'Aparecer en Google y la IA' : ''].filter(Boolean);
     return { nombre: v('nombre'), negocio: v('negocio'), rubro: v('rubro'), dolor: v('dolor'), intereses, acepta: acepta.checked };
   }
 
